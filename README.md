@@ -3,8 +3,8 @@ title: Mango Disease Detection AI
 emoji: 🥭
 colorFrom: yellow
 colorTo: green
-sdk: docker
-app_port: 7860
+sdk: gradio
+app_file: gradio_app.py
 pinned: false
 ---
 
