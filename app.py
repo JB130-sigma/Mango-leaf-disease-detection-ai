@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import tensorflow as tf
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 # ---------------------------------------------------------------------------
@@ -108,6 +108,24 @@ def internal_error(_error):
 @app.route("/")
 def home():
     return render_template("Mango_leaves.html")
+
+
+@app.route("/favicon.ico")
+def favicon():
+    mango_svg = (
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+        "<defs><linearGradient id='m' x1='0%' y1='0%' x2='100%' y2='100%'>"
+        "<stop offset='0%' stop-color='#facc15'/>"
+        "<stop offset='55%' stop-color='#f97316'/>"
+        "<stop offset='100%' stop-color='#ea580c'/>"
+        "</linearGradient></defs>"
+        "<path d='M32 14 C32 8 36 5 41 4' stroke='#713f12' stroke-width='3.5' stroke-linecap='round' fill='none'/>"
+        "<path d='M34 11 C42 6 52 9 54 16 C47 19 39 17 34 11 Z' fill='#22c55e'/>"
+        "<path d='M32 15 C45 14 55 24 53 39 C51 52 40 60 28 59 C17 58 10 49 11 37 C12 24 21 16 32 15 Z' fill='url(#m)'/>"
+        "<path d='M23 26 C19 32 18 39 21 45' stroke='#fef08a' stroke-width='3' stroke-linecap='round' fill='none' opacity='0.55'/>"
+        "</svg>"
+    )
+    return Response(mango_svg, mimetype="image/svg+xml")
 
 
 @app.route("/health", methods=["GET"])
