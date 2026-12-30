@@ -1,3 +1,13 @@
+---
+title: Mango Disease Detection AI
+emoji: 🥭
+colorFrom: yellow
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # 🥭 Mango Disease Detection AI
 
 A Flask + TensorFlow (**MobileNetV2**) web application that detects **8 mango leaf conditions** (plus `Non_Mango` image rejection) and provides bilingual (**English & Hindi**) symptoms, severity levels, confidence scores, top-3 predictions, and remedies.
