@@ -3,465 +3,856 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Mango Disease Detection AI</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+  :root {
+    --bg-1: #0f172a;
+    --bg-2: #1e293b;
+    --bg-3: #065f46;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.14);
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --accent-green: #22c55e;
+  }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
 
-body{
-min-height:100vh;
-background:linear-gradient(135deg,#0f172a,#1e293b,#065f46);
-display:flex;
-justify-content:center;
-align-items:center;
-padding:20px;
-}
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 28px 16px 48px;
+    color: var(--text-main);
+  }
 
-.container{
-width:100%;
-max-width:900px;
-background:rgba(255,255,255,0.08);
-backdrop-filter:blur(20px);
-border:1px solid rgba(255,255,255,0.1);
-border-radius:30px;
-padding:30px;
-color:white;
-box-shadow:0 20px 40px rgba(0,0,0,0.3);
-}
+  .container {
+    width: 100%;
+    max-width: 980px;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  }
 
-.header{
-text-align:center;
-margin-bottom:30px;
-}
+  .header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
 
-.header h1{
-font-size:2.5rem;
-font-weight:700;
-}
+  .header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
 
-.header p{
-opacity:.8;
-margin-top:10px;
-}
+  .header p {
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-size: 0.98rem;
+  }
 
-.content{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:25px;
-}
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
 
-.preview-box{
-background:rgba(255,255,255,0.05);
-border-radius:20px;
-padding:20px;
-text-align:center;
-}
+  .notice {
+    flex: 1;
+    min-width: 260px;
+    padding: 11px 15px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.12);
+    color: #dcfce7;
+  }
 
-.preview-box img{
-width:100%;
-height:350px;
-object-fit:cover;
-border-radius:15px;
-display:none;
-}
+  .notice.warning {
+    border-color: rgba(245, 158, 11, 0.4);
+    background: rgba(245, 158, 11, 0.16);
+    color: #fef3c7;
+  }
 
-.placeholder{
-height:350px;
-display:flex;
-align-items:center;
-justify-content:center;
-border:2px dashed rgba(255,255,255,0.2);
-border-radius:15px;
-font-size:18px;
-}
+  .lang-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-.controls{
-display:flex;
-flex-direction:column;
-gap:15px;
-}
+  .section-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
 
-.btn{
-    position:relative;
+  .language-select {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    outline: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
 
-    padding:15px 20px;
+  .language-select:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
 
-    border:none;
-    border-radius:18px;
+  .language-select option {
+    color: #0f172a;
+    background: #ffffff;
+  }
 
-    cursor:pointer;
+  .content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
 
-    font-size:16px;
-    font-weight:600;
+  .preview-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(255, 255, 255, 0.22);
+    border-radius: 20px;
+    padding: 16px;
+    text-align: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
-    transition:all .3s ease;
+  .preview-box.drag-over {
+    border-color: var(--accent-green);
+    background: rgba(34, 197, 94, 0.12);
+  }
 
-    overflow:hidden;
+  .preview-box img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: none;
+  }
 
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.2);
-}
+  .placeholder {
+    height: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    padding: 16px;
+  }
 
-.btn:hover{
-    transform:translateY(-4px);
-}
+  .placeholder span.big-icon {
+    font-size: 2.6rem;
+    opacity: 0.85;
+  }
 
-.btn:active{
-    transform:scale(.97);
-}
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-.gallery{
-    background:linear-gradient(
-    135deg,
-    #3b82f6,
-    #2563eb
-    );
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
 
-    color:white;
-}
+  .btn {
+    padding: 13px 16px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  }
 
-.camera{
-    background:linear-gradient(
-    135deg,
-    #f97316,
-    #ea580c
-    );
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
 
-    color:white;
-}
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 
-.predict{
-    background:linear-gradient(
-    135deg,
-    #22c55e,
-    #15803d
-    );
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 
-    color:white;
-}
+  .btn.gallery {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  }
 
-.gallery{
-background:#3b82f6;
-color:white;
-}
+  .btn.camera {
+    background: linear-gradient(135deg, #f97316, #c2410c);
+  }
 
-.camera{
-background:#f97316;
-color:white;
-}
+  .btn.predict {
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    padding: 15px 18px;
+    font-size: 1rem;
+  }
 
-.predict{
-background:#22c55e;
-color:white;
-}
+  .btn.secondary {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+  }
 
-.btn:hover{
-transform:translateY(-3px);
-}
+  .tip-text {
+    color: #fde68a;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
 
-.result{
-    margin-top:20px;
+  .spinner {
+    display: none;
+    margin-top: 16px;
+    text-align: center;
+  }
 
-    background:rgba(255,255,255,0.1);
+  .loader {
+    width: 44px;
+    height: 44px;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top: 4px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin: 0 auto 10px;
+  }
 
-    border:1px solid rgba(255,255,255,0.15);
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
+  }
 
-    backdrop-filter:blur(15px);
+  .result {
+    display: none;
+    margin-top: 16px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 20px;
+    animation: fadeIn 0.35s ease;
+  }
 
-    border-radius:20px;
+  .result.error {
+    border-color: rgba(239, 68, 68, 0.5);
+    background: rgba(127, 29, 29, 0.35);
+  }
 
-    padding:25px;
+  .result h2 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+  }
 
-    animation:fadeIn .5s ease;
-}
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
 
-.result h2{
-margin-bottom:10px;
-}
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
 
-.badge{
-display:inline-block;
-padding:8px 16px;
-border-radius:20px;
-background:#22c55e;
-font-weight:600;
-margin-top:10px;
-}
-.confidence-badge{
-    display:inline-block;
+  .badge.healthy { background: linear-gradient(135deg, #22c55e, #15803d); }
+  .badge.warning { background: linear-gradient(135deg, #f59e0b, #b45309); }
+  .badge.danger { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+  .badge.neutral { background: rgba(148, 163, 184, 0.35); }
 
-    margin-top:12px;
+  .result-section {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
 
-    padding:10px 18px;
+  .result-section strong {
+    color: var(--text-main);
+  }
 
-    border-radius:50px;
+  .top-preds {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
 
-    background:linear-gradient(
-    135deg,
-    #22c55e,
-    #15803d
-    );
+  .pred-bar-item {
+    margin-top: 8px;
+    font-size: 0.82rem;
+  }
 
-    color:white;
+  .pred-bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
 
-    font-weight:700;
-}
-.spinner{
-display:none;
-margin-top:15px;
-text-align:center;
-}
+  .pred-bar-track {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
 
-.loader{
-width:50px;
-height:50px;
-border:5px solid rgba(255,255,255,0.2);
-border-top:5px solid white;
-border-radius:50%;
-animation:spin 1s linear infinite;
-margin:auto;
-}
+  .pred-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #22c55e);
+    border-radius: 999px;
+  }
 
-@keyframes spin{
-100%{
-transform:rotate(360deg);
-}
-}
+  .guide-section {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
 
-@media(max-width:768px){
+  .guide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
 
-.content{
-grid-template-columns:1fr;
-}
+  .guide-header h2 {
+    font-size: 1.25rem;
+  }
 
-.header h1{
-font-size:2rem;
-}
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
 
-}
-.language-container{
-    margin:20px 0;
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-}
+  .disease-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
 
-.language-container label{
-    color:white;
-    font-weight:600;
-    font-size:15px;
-}
+  .disease-card h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
 
-.language-select{
-    padding:14px;
-    border-radius:14px;
-    border:none;
-    outline:none;
-    font-size:16px;
-    font-weight:600;
+  .disease-card p {
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
 
-    background:rgba(255,255,255,0.12);
-    color:white;
+  .disease-card strong {
+    color: var(--text-main);
+  }
 
-    backdrop-filter:blur(10px);
+  .severity-dot {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
 
-    cursor:pointer;
+  .severity-high { background: rgba(239, 68, 68, 0.25); color: #fecaca; }
+  .severity-medium { background: rgba(245, 158, 11, 0.25); color: #fde68a; }
+  .severity-low { background: rgba(59, 130, 246, 0.25); color: #bfdbfe; }
+  .severity-none { background: rgba(34, 197, 94, 0.25); color: #bbf7d0; }
 
-    transition:all .3s ease;
-}
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-.language-select:hover{
-    background:rgba(255,255,255,0.18);
-}
-
-.language-select option{
-    color:black;
-}
-@keyframes fadeIn{
-
-from{
-opacity:0;
-transform:translateY(15px);
-}
-
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
+  @media (max-width: 780px) {
+    .container { padding: 20px; }
+    .header h1 { font-size: 1.7rem; }
+    .content { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
-
 <body>
 
 <div class="container">
+  <header class="header">
+    <h1 id="appTitle">🥭 Mango Disease Detection AI</h1>
+    <p id="appSubtitle">Detect mango leaf diseases instantly with confidence scores, symptoms &amp; remedies</p>
+  </header>
 
-<div class="header">
-    <h1>🍃 Mango Disease Detection AI</h1>
-
-    <p>Detect mango leaf diseases instantly using Artificial Intelligence</p>
-
-    <div class="warning">
-        ⚠️ This AI model is trained only on mango leaf diseases.
-        Predictions for other plant species may be inaccurate.
+  <div class="top-bar">
+    <div class="notice" id="modelNotice">
+      ⚠️ This AI model is trained specifically on mango leaves (8 conditions + non-mango detection).
     </div>
-</div>
-
-<div class="content">
-
-<div class="preview-box">
-
-<div class="placeholder" id="placeholder">
-Select an Image
-</div>
-
-<img id="preview">
-
-</div>
-
-<div>
-
-<div class="controls">
-
-<input type="file" id="galleryInput" hidden accept="image/*">
-
-<input type="file"
-id="cameraInput"
-hidden
-accept="image/*"
-capture="environment">
-
-<button class="btn gallery"
-onclick="document.getElementById('galleryInput').click()">
-📁 Upload From Gallery
-</button>
-
-</p>
-<button class="btn camera"
-onclick="document.getElementById('cameraInput').click()">
-📷 Capture From Camera
-</button>
-<div class="language-container">
-    <label>Select Language</label>
-
-    <select id="language" class="language-select">
+    <div class="lang-wrap">
+      <label for="language" class="section-label" id="languageLabel">Language</label>
+      <select id="language" class="language-select">
         <option value="en">🇬🇧 English</option>
         <option value="hi">🇮🇳 हिन्दी</option>
-    </select>
-</div>
-<button class="btn predict"
-onclick="predictDisease()">
-🔍 Predict Disease
-</button>
+      </select>
+    </div>
+  </div>
 
-<p style="color:#dbcabc;font-weight:bold;">
-⚠️ For best accuracy, upload a clear image containing a single mango leaf.
-Images with multiple leaves, branches, or complex backgrounds may reduce accuracy.
-</div>
+  <div class="content">
+    <div class="preview-box" id="dropZone">
+      <div class="placeholder" id="placeholder">
+        <span class="big-icon">🍃</span>
+        <span id="placeholderText">Select or drag &amp; drop a mango leaf image here</span>
+      </div>
+      <img id="preview" alt="Selected mango leaf preview">
+    </div>
 
-<div class="spinner" id="spinner">
-<div class="loader"></div>
-<p>Analyzing Leaf...</p>
-</div>
+    <div>
+      <div class="controls">
+        <input type="file" id="galleryInput" hidden accept="image/png,image/jpeg,image/webp,image/bmp">
+        <input type="file" id="cameraInput" hidden accept="image/*" capture="environment">
 
-<div class="result" id="result"></div>
+        <div class="btn-row">
+          <button type="button" class="btn gallery" id="galleryBtn">📁 Upload Gallery</button>
+          <button type="button" class="btn camera" id="cameraBtn">📷 Open Camera</button>
+        </div>
 
-</div>
+        <button type="button" class="btn predict" id="predictBtn">🔍 Predict Disease</button>
+        <button type="button" class="btn secondary" id="resetBtn" style="display:none;">↺ Clear Image</button>
 
-</div>
+        <p class="tip-text" id="tipText">
+          ⚠️ For best accuracy, upload a clear, well-lit image containing a single mango leaf on a plain background (max 10 MB).
+        </p>
+      </div>
 
+      <div class="spinner" id="spinner" aria-live="polite">
+        <div class="loader"></div>
+        <p id="analyzingText">Analyzing Leaf...</p>
+      </div>
+
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="guide-section">
+    <div class="guide-header">
+      <h2 id="guideTitle">📚 Mango Disease Guide &amp; Remedies</h2>
+      <span class="section-label" id="guideMeta"></span>
+    </div>
+    <div class="guide-grid" id="guideGrid"></div>
+  </section>
 </div>
 
 <script>
+  const MAX_FILE_BYTES = 10 * 1024 * 1024;
+  const ALLOWED_MIME_PREFIX = "image/";
 
-let selectedFile=null;
+  const I18N = {
+    en: {
+      appTitle: "🥭 Mango Disease Detection AI",
+      appSubtitle: "Detect mango leaf diseases instantly with confidence scores, symptoms & remedies",
+      modelNotice: "⚠️ This AI model is trained specifically on mango leaves (8 conditions + non-mango detection).",
+      language: "Language",
+      placeholder: "Select or drag & drop a mango leaf image here",
+      galleryBtn: "📁 Upload Gallery",
+      cameraBtn: "📷 Open Camera",
+      predictBtn: "🔍 Predict Disease",
+      resetBtn: "↺ Clear Image",
+      analyzing: "Analyzing Leaf...",
+      tip: "⚠️ For best accuracy, upload a clear, well-lit image containing a single mango leaf on a plain background (max 10 MB).",
+      noFile: "Please select or drop a mango leaf image first.",
+      invalidType: "Unsupported file type. Please choose an image (PNG, JPG, WEBP, BMP).",
+      tooLarge: "File is too large. Maximum allowed size is 10 MB.",
+      confidence: "Confidence",
+      severity: "Severity",
+      symptoms: "Symptoms",
+      remedy: "Remedy",
+      topPredictions: "Top Predictions",
+      guideTitle: "📚 Mango Disease Guide & Remedies",
+      conditions: (n) => `${n} conditions`,
+      networkError: "Could not reach the server. Please check that the Flask backend is running.",
+    },
+    hi: {
+      appTitle: "🥭 आम रोग पहचान AI",
+      appSubtitle: "विश्वास स्तर, लक्षण और उपचार के साथ आम के पत्तों के रोगों की तुरंत पहचान करें",
+      modelNotice: "⚠️ यह AI मॉडल विशेष रूप से आम के पत्तों के लिए प्रशिक्षित है (8 स्थितियाँ + गैर-आम पहचान)।",
+      language: "भाषा",
+      placeholder: "आम के पत्ते की तस्वीर चुनें या यहाँ ड्रैग और ड्रॉप करें",
+      galleryBtn: "📁 गैलरी से चुनें",
+      cameraBtn: "📷 कैमरा खोलें",
+      predictBtn: "🔍 रोग की पहचान करें",
+      resetBtn: "↺ तस्वीर हटाएं",
+      analyzing: "पत्ते का विश्लेषण हो रहा है...",
+      tip: "⚠️ बेहतर सटीकता के लिए साफ, अच्छी रोशनी वाली और एक आम के पत्ते की तस्वीर अपलोड करें (अधिकतम 10 MB)।",
+      noFile: "कृपया पहले आम के पत्ते की तस्वीर चुनें।",
+      invalidType: "अमान्य फ़ाइल प्रकार। कृपया केवल तस्वीर (PNG, JPG, WEBP, BMP) चुनें।",
+      tooLarge: "फ़ाइल बहुत बड़ी है। अधिकतम सीमा 10 MB है।",
+      confidence: "विश्वास स्तर",
+      severity: "गंभीरता",
+      symptoms: "लक्षण",
+      remedy: "उपचार",
+      topPredictions: "शीर्ष अनुमान",
+      guideTitle: "📚 आम रोग मार्गदर्शिका और उपचार",
+      conditions: (n) => `${n} स्थितियाँ`,
+      networkError: "सर्वर से संपर्क नहीं हो सका। कृपया जांचें कि Flask सर्वर चल रहा है।",
+    },
+  };
 
-const gallery=document.getElementById("galleryInput");
-const camera=document.getElementById("cameraInput");
+  let selectedFile = null;
+  let currentLang = "en";
 
-gallery.addEventListener("change",showImage);
-camera.addEventListener("change",showImage);
+  const galleryInput = document.getElementById("galleryInput");
+  const cameraInput = document.getElementById("cameraInput");
+  const galleryBtn = document.getElementById("galleryBtn");
+  const cameraBtn = document.getElementById("cameraBtn");
+  const predictBtn = document.getElementById("predictBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const languageSelect = document.getElementById("language");
+  const preview = document.getElementById("preview");
+  const placeholder = document.getElementById("placeholder");
+  const dropZone = document.getElementById("dropZone");
+  const spinner = document.getElementById("spinner");
+  const resultBox = document.getElementById("result");
+  const guideGrid = document.getElementById("guideGrid");
+  const guideTitle = document.getElementById("guideTitle");
+  const guideMeta = document.getElementById("guideMeta");
 
-function showImage(e){
+  function t() {
+    return I18N[currentLang] || I18N.en;
+  }
 
-selectedFile=e.target.files[0];
+  function applyStaticTranslations() {
+    const tr = t();
+    document.getElementById("appTitle").textContent = tr.appTitle;
+    document.getElementById("appSubtitle").textContent = tr.appSubtitle;
+    document.getElementById("modelNotice").textContent = tr.modelNotice;
+    document.getElementById("languageLabel").textContent = tr.language;
+    document.getElementById("placeholderText").textContent = tr.placeholder;
+    galleryBtn.textContent = tr.galleryBtn;
+    cameraBtn.textContent = tr.cameraBtn;
+    predictBtn.textContent = tr.predictBtn;
+    resetBtn.textContent = tr.resetBtn;
+    document.getElementById("analyzingText").textContent = tr.analyzing;
+    document.getElementById("tipText").textContent = tr.tip;
+    guideTitle.textContent = tr.guideTitle;
+  }
 
-const reader=new FileReader();
+  async function loadDiseaseGuide() {
+    try {
+      const response = await fetch(`/api/diseases?language=${encodeURIComponent(currentLang)}`);
+      if (!response.ok) return;
+      const data = await response.json();
+      const tr = t();
+      const diseases = data.diseases || [];
+      guideMeta.textContent = `${data.scientific_name || "Mangifera indica"} • ${tr.conditions(diseases.length)}`;
 
-reader.onload=function(event){
+      guideGrid.innerHTML = "";
+      diseases.forEach((d) => {
+        const card = document.createElement("article");
+        card.className = "disease-card";
 
-document.getElementById("preview").src=event.target.result;
+        const titleRow = document.createElement("h3");
+        const titleText = document.createElement("span");
+        titleText.textContent = d.name;
 
-document.getElementById("preview").style.display="block";
+        const sev = document.createElement("span");
+        const sevClass = ["high", "medium", "low", "none"].includes(d.severity)
+          ? `severity-${d.severity}`
+          : "severity-medium";
+        sev.className = `severity-dot ${sevClass}`;
+        sev.textContent = d.severity.toUpperCase();
 
-document.getElementById("placeholder").style.display="none";
+        titleRow.appendChild(titleText);
+        titleRow.appendChild(sev);
 
-};
+        const symP = document.createElement("p");
+        const symStrong = document.createElement("strong");
+        symStrong.textContent = `${tr.symptoms}: `;
+        symP.appendChild(symStrong);
+        symP.appendChild(document.createTextNode(d.symptoms));
 
-reader.readAsDataURL(selectedFile);
+        const remP = document.createElement("p");
+        const remStrong = document.createElement("strong");
+        remStrong.textContent = `${tr.remedy}: `;
+        remP.appendChild(remStrong);
+        remP.appendChild(document.createTextNode(d.remedy));
 
-}
+        card.appendChild(titleRow);
+        card.appendChild(symP);
+        card.appendChild(remP);
+        guideGrid.appendChild(card);
+      });
+    } catch (_) {
+      // Keep UI usable if guide fetch fails
+    }
+  }
 
-async function predictDisease(){
+  function handleFile(file) {
+    if (!file) return;
+    const tr = t();
 
-if(!selectedFile){
+    if (!file.type || !file.type.startsWith(ALLOWED_MIME_PREFIX)) {
+      showError(tr.invalidType);
+      return;
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      showError(tr.tooLarge);
+      return;
+    }
 
-alert("Please select an image");
+    selectedFile = file;
+    clearResult();
 
-return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      preview.src = event.target.result;
+      preview.style.display = "block";
+      placeholder.style.display = "none";
+      resetBtn.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  }
 
-}
+  function resetImage() {
+    selectedFile = null;
+    galleryInput.value = "";
+    cameraInput.value = "";
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+    placeholder.style.display = "flex";
+    resetBtn.style.display = "none";
+    clearResult();
+  }
 
-document.getElementById("spinner").style.display="block";
+  function clearResult() {
+    resultBox.style.display = "none";
+    resultBox.className = "result";
+    resultBox.innerHTML = "";
+  }
 
-document.getElementById("result").style.display="none";
+  function showError(message) {
+    resultBox.className = "result error";
+    resultBox.innerHTML = "";
+    const p = document.createElement("p");
+    p.textContent = message;
+    resultBox.appendChild(p);
+    resultBox.style.display = "block";
+  }
 
-const formData=new FormData();
+  function renderPrediction(data) {
+    const tr = t();
+    resultBox.className = "result";
+    resultBox.innerHTML = "";
 
-formData.append("file", selectedFile);
+    const heading = document.createElement("h2");
+    heading.textContent = data.disease_label || data.disease;
+    resultBox.appendChild(heading);
 
-const language =
-document.getElementById("language").value;
+    const badgeRow = document.createElement("div");
+    badgeRow.className = "badge-row";
 
-formData.append("language", language);
+    const confBadge = document.createElement("span");
+    let badgeTone = "warning";
+    if (data.is_non_plant) {
+      badgeTone = "neutral";
+    } else if (data.disease === "Healthy" && !data.low_confidence) {
+      badgeTone = "healthy";
+    } else if (data.severity === "high" && !data.low_confidence) {
+      badgeTone = "danger";
+    }
+    confBadge.className = `badge ${badgeTone}`;
+    confBadge.textContent = `${tr.confidence}: ${data.confidence}%`;
+    badgeRow.appendChild(confBadge);
 
-const response=await fetch("/predict",{
-method:"POST",
-body:formData
-});
+    if (data.severity && data.severity !== "unknown" && !data.is_non_plant) {
+      const sevBadge = document.createElement("span");
+      sevBadge.className = "badge " + (data.severity === "none" ? "healthy" : data.severity === "high" ? "danger" : "warning");
+      sevBadge.textContent = `${tr.severity}: ${data.severity.toUpperCase()}`;
+      badgeRow.appendChild(sevBadge);
+    }
 
-const data=await response.json();
+    resultBox.appendChild(badgeRow);
 
-document.getElementById("spinner").style.display="none";
+    if (data.warning) {
+      const warn = document.createElement("div");
+      warn.className = "notice warning";
+      warn.style.marginBottom = "12px";
+      warn.textContent = `⚠️ ${data.warning}`;
+      resultBox.appendChild(warn);
+    }
 
-document.getElementById("result").style.display="block";
+    if (data.symptoms) {
+      const symDiv = document.createElement("p");
+      symDiv.className = "result-section";
+      const symStrong = document.createElement("strong");
+      symStrong.textContent = `${tr.symptoms}: `;
+      symDiv.appendChild(symStrong);
+      symDiv.appendChild(document.createTextNode(data.symptoms));
+      resultBox.appendChild(symDiv);
+    }
 
-document.getElementById("result").innerHTML=`
-<h2>${data.disease}</h2>
+    if (data.remedy) {
+      const remDiv = document.createElement("p");
+      remDiv.className = "result-section";
+      const remStrong = document.createElement("strong");
+      remStrong.textContent = `${tr.remedy}: `;
+      remDiv.appendChild(remStrong);
+      remDiv.appendChild(document.createTextNode(data.remedy));
+      resultBox.appendChild(remDiv);
+    }
 
-<div class="confidence-badge">
-    Confidence: ${data.confidence}%
-</div>
+    if (Array.isArray(data.top_predictions) && data.top_predictions.length > 0) {
+      const topDiv = document.createElement("div");
+      topDiv.className = "top-preds";
+      const label = document.createElement("strong");
+      label.style.fontSize = "0.86rem";
+      label.textContent = tr.topPredictions;
+      topDiv.appendChild(label);
 
-<br><br>
+      data.top_predictions.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "pred-bar-item";
 
-<p><strong>Remedy:</strong></p>
+        const meta = document.createElement("div");
+        meta.className = "pred-bar-label";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = item.label || item.disease;
+        const pctSpan = document.createElement("span");
+        pctSpan.textContent = `${item.confidence}%`;
+        meta.appendChild(nameSpan);
+        meta.appendChild(pctSpan);
 
-<p>${data.remedy}</p>
-`;
+        const track = document.createElement("div");
+        track.className = "pred-bar-track";
+        const fill = document.createElement("div");
+        fill.className = "pred-bar-fill";
+        fill.style.width = `${Math.min(100, Math.max(0, Number(item.confidence) || 0))}%`;
+        track.appendChild(fill);
 
-}
+        row.appendChild(meta);
+        row.appendChild(track);
+        topDiv.appendChild(row);
+      });
 
+      resultBox.appendChild(topDiv);
+    }
+
+    resultBox.style.display = "block";
+  }
+
+  async function predictDisease() {
+    const tr = t();
+    if (!selectedFile) {
+      showError(tr.noFile);
+      return;
+    }
+
+    predictBtn.disabled = true;
+    spinner.style.display = "block";
+    clearResult();
+
+    try {
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+      formData.append("language", currentLang);
+
+      const response = await fetch("/predict", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.error) {
+        showError(data.error || "Prediction failed. Please try again.");
+        return;
+      }
+
+      renderPrediction(data);
+    } catch (_) {
+      showError(tr.networkError);
+    } finally {
+      spinner.style.display = "none";
+      predictBtn.disabled = false;
+    }
+  }
+
+  // Event bindings
+  galleryBtn.addEventListener("click", () => galleryInput.click());
+  cameraBtn.addEventListener("click", () => cameraInput.click());
+  galleryInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+  cameraInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+  predictBtn.addEventListener("click", predictDisease);
+  resetBtn.addEventListener("click", resetImage);
+
+  languageSelect.addEventListener("change", () => {
+    currentLang = languageSelect.value;
+    applyStaticTranslations();
+    loadDiseaseGuide();
+  });
+
+  // Drag & drop support
+  ["dragenter", "dragover"].forEach((evt) => {
+    dropZone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropZone.classList.add("drag-over");
+    });
+  });
+  ["dragleave", "drop"].forEach((evt) => {
+    dropZone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("drag-over");
+    });
+  });
+  dropZone.addEventListener("drop", (e) => {
+    const file = e.dataTransfer?.files?.[0];
+    handleFile(file);
+  });
+
+  // Initial load
+  applyStaticTranslations();
+  loadDiseaseGuide();
 </script>
-
 </body>
 </html>

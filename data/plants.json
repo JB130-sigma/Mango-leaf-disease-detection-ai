@@ -1,0 +1,125 @@
+{
+  "mango": {
+    "id": "mango",
+    "name": {
+      "en": "Mango",
+      "hi": "आम"
+    },
+    "scientific_name": "Mangifera indica",
+    "icon": "🥭",
+    "model_file": "mango_disease_model_v2(updated).keras",
+    "class_names_file": "class_names_Mango.json",
+    "input_size": [224, 224],
+    "non_plant_class": "Non_Mango",
+    "diseases": {
+      "Anthracnose": {
+        "name": { "en": "Anthracnose", "hi": "एन्थ्रेकनोज (काला धब्बा रोग)" },
+        "severity": "high",
+        "symptoms": {
+          "en": "Dark brown to black irregular spots on leaves, blossoms, and fruits; often with sunken lesions during humid weather.",
+          "hi": "पत्तियों, फूलों और फलों पर गहरे भूरे या काले अनियमित धब्बे; नमी वाले मौसम में धंसे हुए घाव दिखाई देते हैं।"
+        },
+        "remedy": {
+          "en": "Remove infected leaves and fruits. Spray a copper-based fungicide every 10-15 days. Avoid water staying on leaves for long periods.",
+          "hi": "संक्रमित पत्तियों और फलों को हटाएं। हर 10-15 दिन में कॉपर आधारित फफूंदनाशक का छिड़काव करें। पत्तियों पर लंबे समय तक पानी जमा न रहने दें।"
+        }
+      },
+      "Bacterial Canker": {
+        "name": { "en": "Bacterial Canker", "hi": "जीवाणु कैंकर" },
+        "severity": "high",
+        "symptoms": {
+          "en": "Water-soaked lesions on leaves and stems that turn dark brown with raised cracks and ooze gummy exudate.",
+          "hi": "पत्तियों और तनों पर पानी से भीगे धब्बे जो गहरे भूरे होकर फट जाते हैं और उनसे चिपचिपा रस निकलता है।"
+        },
+        "remedy": {
+          "en": "Cut and destroy infected branches. Apply copper bactericide. Use clean pruning tools to prevent the disease from spreading.",
+          "hi": "संक्रमित शाखाओं को काटकर नष्ट करें। कॉपर बैक्टीरिसाइड का उपयोग करें। रोग फैलने से रोकने के लिए साफ उपकरणों का उपयोग करें।"
+        }
+      },
+      "Cutting Weevil": {
+        "name": { "en": "Cutting Weevil", "hi": "कटिंग वीविल (पत्ती काटने वाला कीट)" },
+        "severity": "medium",
+        "symptoms": {
+          "en": "Young leaves are sharply cut off near the base or petiole, leaving bare shoots.",
+          "hi": "नई कोमल पत्तियां डंठल के पास से सीधी कटी हुई मिलती हैं और टहनियां खाली रह जाती हैं।"
+        },
+        "remedy": {
+          "en": "Remove damaged leaves and shoots. Spray a recommended insecticide. Keep the area around the tree clean.",
+          "hi": "क्षतिग्रस्त पत्तियों और टहनियों को हटाएं। उपयुक्त कीटनाशक का छिड़काव करें। पेड़ के आसपास की जगह साफ रखें।"
+        }
+      },
+      "Die Back": {
+        "name": { "en": "Die Back", "hi": "डाई बैक (टहनियों का सूखना)" },
+        "severity": "high",
+        "symptoms": {
+          "en": "Twigs and branches dry from the tip downward, turning dark brown while leaves wither and drop.",
+          "hi": "टहनियां और शाखाएं सिरे से नीचे की ओर सूखकर गहरी भूरी हो जाती हैं और पत्तियां मुरझाकर झड़ जाती हैं।"
+        },
+        "remedy": {
+          "en": "Prune affected branches 10-15 cm below the damaged area. Apply fungicide on cut surfaces and maintain proper tree nutrition.",
+          "hi": "प्रभावित शाखाओं को रोगग्रस्त भाग से 10-15 सेमी नीचे से काटें। कटे हुए भाग पर फफूंदनाशक लगाएं और पौधे को उचित पोषण दें।"
+        }
+      },
+      "Gall Midge": {
+        "name": { "en": "Gall Midge", "hi": "गॉल मिज (गांठ कीट)" },
+        "severity": "medium",
+        "symptoms": {
+          "en": "Small blister-like galls or dark pinhead bumps appear on leaf surfaces, causing curling and premature leaf drop.",
+          "hi": "पत्तियों पर छोटे छाले या गांठ जैसे उभार बन जाते हैं, जिससे पत्तियां मुड़कर समय से पहले झड़ जाती हैं।"
+        },
+        "remedy": {
+          "en": "Remove affected leaves and use insect traps. Spray recommended insecticides during infestation.",
+          "hi": "प्रभावित पत्तियों को हटाएं और कीट फंदों का उपयोग करें। संक्रमण होने पर अनुशंसित कीटनाशक का छिड़काव करें।"
+        }
+      },
+      "Healthy": {
+        "name": { "en": "Healthy", "hi": "स्वस्थ" },
+        "severity": "none",
+        "symptoms": {
+          "en": "Uniform green color with no spots, curling, webbing, or physical damage.",
+          "hi": "पत्ती का रंग एक समान हरा है और इसमें कोई धब्बा, मुड़ना या क्षति नहीं है।"
+        },
+        "remedy": {
+          "en": "The leaf appears healthy. Continue regular watering, nutrition management, and periodic inspection.",
+          "hi": "पत्ती स्वस्थ दिखाई दे रही है। नियमित सिंचाई, पोषण प्रबंधन और समय-समय पर निरीक्षण जारी रखें।"
+        }
+      },
+      "Powdery Mildew": {
+        "name": { "en": "Powdery Mildew", "hi": "पाउडरी मिल्ड्यू (चूर्णिल आसिता)" },
+        "severity": "medium",
+        "symptoms": {
+          "en": "White to grayish powdery fungal coating on young leaves, panicles, and developing fruits.",
+          "hi": "नई पत्तियों, बौर और छोटे फलों पर सफेद या भूरे रंग का पाउडर जैसा फफूंद जमा दिखाई देता है।"
+        },
+        "remedy": {
+          "en": "Spray sulfur-based fungicide. Improve airflow around the tree by pruning overcrowded branches.",
+          "hi": "सल्फर आधारित फफूंदनाशक का छिड़काव करें। अतिरिक्त शाखाओं की छंटाई करके हवा का प्रवाह बढ़ाएं।"
+        }
+      },
+      "Sooty Mould": {
+        "name": { "en": "Sooty Mould", "hi": "सूटी मोल्ड (काली फफूंद)" },
+        "severity": "low",
+        "symptoms": {
+          "en": "Black velvety soot-like layer on upper leaf surfaces, usually following honeydew from sap-sucking pests.",
+          "hi": "पत्तियों की ऊपरी सतह पर काले मखमल जैसी कालिख की परत जम जाती है, जो अक्सर रस चूसने वाले कीटों के कारण होती है।"
+        },
+        "remedy": {
+          "en": "Control insects such as aphids and mealybugs. Wash affected leaves and improve plant hygiene.",
+          "hi": "एफिड और मिलीबग जैसे कीटों को नियंत्रित करें। प्रभावित पत्तियों को साफ करें और पौधे की स्वच्छता बनाए रखें।"
+        }
+      },
+      "Non_Mango": {
+        "name": { "en": "Not a Mango Leaf", "hi": "आम का पत्ता नहीं है" },
+        "severity": "unknown",
+        "symptoms": {
+          "en": "The uploaded image does not appear to match a mango leaf.",
+          "hi": "अपलोड की गई तस्वीर आम के पत्ते जैसी नहीं लग रही है।"
+        },
+        "remedy": {
+          "en": "This image does not appear to be a mango leaf. Please upload a clear image of a mango leaf.",
+          "hi": "यह आम के पत्ते की तस्वीर नहीं लगती। कृपया आम के पत्ते की स्पष्ट तस्वीर अपलोड करें।"
+        }
+      }
+    }
+  }
+}
