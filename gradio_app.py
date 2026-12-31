@@ -6,6 +6,16 @@ import numpy as np
 import tensorflow as tf
 from PIL import Image, ImageOps
 
+try:
+    import spaces
+except ImportError:
+    class _SpacesStub:
+        @staticmethod
+        def GPU(fn):
+            return fn
+
+    spaces = _SpacesStub()
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "plants.json"
 MODEL_PATH = BASE_DIR / "mango_disease_model_v2(updated).keras"
@@ -73,6 +83,7 @@ def build_guide_markdown(lang: str) -> str:
     return "\n".join(lines)
 
 
+@spaces.GPU
 def predict_mango_leaf(image: Image.Image | None, language_label: str):
     lang = "hi" if language_label.startswith("हिन्दी") else "en"
 
