@@ -23,7 +23,25 @@ DISEASES = MANGO_CONFIG.get("diseases", {})
 NON_MANGO_CLASS = MANGO_CONFIG.get("non_plant_class", "Non_Mango")
 INPUT_SIZE = tuple(MANGO_CONFIG.get("input_size", [224, 224]))
 
-MODEL = tf.keras.models.load_model(str(MODEL_PATH))
+class CompatDense(tf.keras.layers.Dense):
+    """Strip Keras 3.14+ `quantization_config` when running on older Keras builds."""
+
+    def __init__(self, *args, **kwargs):
+        kwargs.pop("quantization_config", None)
+        super().__init__(*args, **kwargs)
+
+    @classmethod
+    def from_config(cls, config):
+        config = dict(config)
+        config.pop("quantization_config", None)
+        return super().from_config(config)
+
+
+MODEL = tf.keras.models.load_model(
+    str(MODEL_PATH),
+    custom_objects={"Dense": CompatDense},
+    compile=False,
+)
 
 
 def localize_field(entry: dict, key: str, lang: str, fallback: str = "") -> str:
