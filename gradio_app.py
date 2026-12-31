@@ -23,25 +23,23 @@ DISEASES = MANGO_CONFIG.get("diseases", {})
 NON_MANGO_CLASS = MANGO_CONFIG.get("non_plant_class", "Non_Mango")
 INPUT_SIZE = tuple(MANGO_CONFIG.get("input_size", [224, 224]))
 
-class CompatDense(tf.keras.layers.Dense):
-    """Strip Keras 3.14+ `quantization_config` when running on older Keras builds."""
+def load_compatible_model(model_path: Path) -> tf.keras.Model:
+    """Load Keras 3.14+ `.keras` models on older Keras builds that lack `quantization_config`."""
+    dense_cls = tf.keras.layers.Dense
+    orig_init = dense_cls.__init__
 
-    def __init__(self, *args, **kwargs):
+    def _compat_dense_init(self, *args, **kwargs):
         kwargs.pop("quantization_config", None)
-        super().__init__(*args, **kwargs)
+        return orig_init(self, *args, **kwargs)
 
-    @classmethod
-    def from_config(cls, config):
-        config = dict(config)
-        config.pop("quantization_config", None)
-        return super().from_config(config)
+    dense_cls.__init__ = _compat_dense_init
+    try:
+        return tf.keras.models.load_model(str(model_path), compile=False)
+    finally:
+        dense_cls.__init__ = orig_init
 
 
-MODEL = tf.keras.models.load_model(
-    str(MODEL_PATH),
-    custom_objects={"Dense": CompatDense},
-    compile=False,
-)
+MODEL = load_compatible_model(MODEL_PATH)
 
 
 def localize_field(entry: dict, key: str, lang: str, fallback: str = "") -> str:
